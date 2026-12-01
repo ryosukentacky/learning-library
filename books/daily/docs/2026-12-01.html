@@ -10,9 +10,14 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 .quiz .choice.right{background:#dcfce7;border-color:#16a34a} .quiz .choice.wrong{background:#fee2e2;border-color:#dc2626}
 .feedback{font-weight:bold;margin:6px 0} details{margin:8px 0} .sim{background:#fff7ed;border:1px dashed #f59e0b;padding:10px;border-radius:8px;margin:10px 0}
 .hl{outline:3px solid #f59e0b} nav a{margin-right:10px} progress{width:100%}
+.calc{background:#eef6ff;border:1px dashed #2563eb;padding:10px;border-radius:8px;margin:10px 0}
+.check{background:#f0fdf4;border:1px dashed #16a34a;padding:10px;border-radius:8px;margin:10px 0}
+.mirror{width:220px;height:120px;border:3px solid #94a3b8;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:6px 0;background:#e0f2fe;font-size:34px}
+.mirror.foggy{background-color:#f1f5f9;background-image:radial-gradient(circle,#cbd5e1 2px,transparent 3px);background-size:18px 18px}
 </style></head><body>
 <h1>2026-12-01 朝の学習解説（インタラクティブ版）</h1>
 <p>全9ファイルを1ページにまとめました。各項目はA/B/C/Dタブ切り替え、理解確認クイズは即時フィードバック型（TOEICは一括採点型）です。シミュレーターの数値は、記事中の実数と区別できるよう「仮定」と表示したものは学習用の仮定です。</p>
+<div class="sim"><b>後付けのお知らせ（2026-12-01）</b>：このページには後から、公式で計算する「計算型シミュレーター」と、手順を1つずつ確認する「手順チェックリスト」を、合う項目に追加しました（青い枠が計算型、緑の枠がチェックリストです）。</div>
 <nav><a href="#news">ニュース｜経済・政治・国際・テクノロジー</a><a href="#vocab">語彙｜英単語・日本語語彙</a><a href="#dailyvocab">日常語彙｜日常の英単語・日本語語彙</a><a href="#toeic">TOEIC900｜英文3つ</a><a href="#wakayama">和歌山ニュース</a><a href="#trend">流行語・世の中の用語</a><a href="#accounting">会計仕訳</a><a href="#excel">Excel</a><a href="#trivia">豆知識</a></nav>
 <h2 id="news">ニュース｜経済・政治・国際・テクノロジー</h2>
 <div class="item" id="item-1"><h3>経済1｜日銀・植田総裁、12月利上げに含み「次回会合含め適切に判断」、政策金利は現在1.25%</h3>
@@ -30,6 +35,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="2.5" step="any" value="1.25" id="sim-a-1" oninput="simCalc(1)"> <span id="sim-av-1">1.25</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-1" oninput="simCalc(1)"> <span id="sim-bv-1">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-1"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+<div class="calc"><b>計算型シミュレーター｜金利が上がると利息はいくら増える？</b><br>
+        計算式：年間の利息の増加額 ＝ 住宅ローン残高 × 金利の上昇幅（％）÷ 100（本文Dの仮定計算と同じ式です）<br>
+        ローン残高 <input type="range" min="500" max="5000" step="100" value="2000" id="int-a-1" oninput="intCalc(1)"> <span id="int-av-1">2000</span>万円<br>
+        金利の上昇幅 <input type="range" min="0" max="1" step="0.05" value="0.25" id="int-b-1" oninput="intCalc(1)"> <span id="int-bv-1">0.25</span>％<br>
+        年間の利息の増加額：<b id="int-r-1"></b>円（月あたり約 <b id="int-m-1"></b>円）<br>
+        ※残高と上昇幅は仮定の数値です。初期条件（残高2,000万円・上昇幅0.25％）では本文の計算（年50,000円・月約4,167円）と一致します。</div>
 </div>
 <div class="item" id="item-2"><h3>経済2｜日経平均が1,359円高の60,070円で終値6万円台を回復、上げの中心はAI・半導体株</h3>
 <div class="tabs"><button data-item="2" data-tab="0" class="on" onclick="showTab(2,0)">本文</button><button data-item="2" data-tab="1" class="" onclick="showTab(2,1)">A｜要点</button><button data-item="2" data-tab="2" class="" onclick="showTab(2,2)">B｜詳しい解説</button><button data-item="2" data-tab="3" class="" onclick="showTab(2,3)">C｜イメージ理解</button><button data-item="2" data-tab="4" class="" onclick="showTab(2,4)">D｜具体例</button><button data-item="2" data-tab="5" class="" onclick="showTab(2,5)">類義語・使い分け</button><button data-item="2" data-tab="6" class="" onclick="showTab(2,6)">30秒復習</button><button data-item="2" data-tab="7" class="" onclick="showTab(2,7)">一文記憶</button></div>
@@ -46,6 +57,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="2718.0" step="any" value="1359.0" id="sim-a-2" oninput="simCalc(2)"> <span id="sim-av-2">1359.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-2" oninput="simCalc(2)"> <span id="sim-bv-2">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-2"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+<div class="calc"><b>計算型シミュレーター｜株価の上昇率を計算する</b><br>
+        計算式：上昇率（％） ＝ 値上がり幅 ÷ 前日の終値 × 100（本文Dの計算と同じ式です）<br>
+        前日の終値 <input type="number" id="pct-a-2" value="58711.11" step="any" style="width:120px" oninput="pctCalc(2)">円<br>
+        値上がり幅 <input type="number" id="pct-b-2" value="1359.64" step="any" style="width:120px" oninput="pctCalc(2)">円<br>
+        上昇率：<b id="pct-r-2"></b>％<br>
+        ※初期値は本文の実在の数値（終値60,070.75円、そのうち上昇分1,359.64円）で、結果は本文の約2.32％と一致します。数値を変えると仮定の計算になります。</div>
 </div>
 <div class="item" id="item-3"><h3>経済3｜中間決算は増収増益、上方修正633社が下方修正197社の3倍超、株主還元は総額55.6兆円見込み</h3>
 <div class="tabs"><button data-item="3" data-tab="0" class="on" onclick="showTab(3,0)">本文</button><button data-item="3" data-tab="1" class="" onclick="showTab(3,1)">A｜要点</button><button data-item="3" data-tab="2" class="" onclick="showTab(3,2)">B｜詳しい解説</button><button data-item="3" data-tab="3" class="" onclick="showTab(3,3)">C｜イメージ理解</button><button data-item="3" data-tab="4" class="" onclick="showTab(3,4)">D｜具体例</button><button data-item="3" data-tab="5" class="" onclick="showTab(3,5)">類義語・使い分け</button><button data-item="3" data-tab="6" class="" onclick="showTab(3,6)">30秒復習</button><button data-item="3" data-tab="7" class="" onclick="showTab(3,7)">一文記憶</button></div>
@@ -62,6 +79,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="34.0" step="any" value="17.0" id="sim-a-3" oninput="simCalc(3)"> <span id="sim-av-3">17.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-3" oninput="simCalc(3)"> <span id="sim-bv-3">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-3"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-4"><h3>政治1｜衆院議員定数を31減らす法案、衆院特別委で可決、12月1日にも本会議可決・参院送付の見通し</h3>
 <div class="tabs"><button data-item="4" data-tab="0" class="on" onclick="showTab(4,0)">本文</button><button data-item="4" data-tab="1" class="" onclick="showTab(4,1)">A｜要点</button><button data-item="4" data-tab="2" class="" onclick="showTab(4,2)">B｜詳しい解説</button><button data-item="4" data-tab="3" class="" onclick="showTab(4,3)">C｜イメージ理解</button><button data-item="4" data-tab="4" class="" onclick="showTab(4,4)">D｜具体例</button><button data-item="4" data-tab="5" class="" onclick="showTab(4,5)">類義語・使い分け</button><button data-item="4" data-tab="6" class="" onclick="showTab(4,6)">30秒復習</button><button data-item="4" data-tab="7" class="" onclick="showTab(4,7)">一文記憶</button></div>
@@ -78,6 +96,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-4" oninput="simCalc(4)"> <span id="sim-av-4">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-4" oninput="simCalc(4)"> <span id="sim-bv-4">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-4"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-5"><h3>政治2｜政府が2027年度当初予算とあわせ26年度第2次補正予算の編成作業を開始、災害対策中心で小規模の想定</h3>
 <div class="tabs"><button data-item="5" data-tab="0" class="on" onclick="showTab(5,0)">本文</button><button data-item="5" data-tab="1" class="" onclick="showTab(5,1)">A｜要点</button><button data-item="5" data-tab="2" class="" onclick="showTab(5,2)">B｜詳しい解説</button><button data-item="5" data-tab="3" class="" onclick="showTab(5,3)">C｜イメージ理解</button><button data-item="5" data-tab="4" class="" onclick="showTab(5,4)">D｜具体例</button><button data-item="5" data-tab="5" class="" onclick="showTab(5,5)">類義語・使い分け</button><button data-item="5" data-tab="6" class="" onclick="showTab(5,6)">30秒復習</button><button data-item="5" data-tab="7" class="" onclick="showTab(5,7)">一文記憶</button></div>
@@ -94,6 +113,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="6000.0" step="any" value="3000.0" id="sim-a-5" oninput="simCalc(5)"> <span id="sim-av-5">3000.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-5" oninput="simCalc(5)"> <span id="sim-bv-5">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-5"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-6"><h3>政治3｜野党5党が「政治とカネ」集中審議を参院予算委員長に申し入れ、閣僚の献金・パーティー問題で説明要求</h3>
 <div class="tabs"><button data-item="6" data-tab="0" class="on" onclick="showTab(6,0)">本文</button><button data-item="6" data-tab="1" class="" onclick="showTab(6,1)">A｜要点</button><button data-item="6" data-tab="2" class="" onclick="showTab(6,2)">B｜詳しい解説</button><button data-item="6" data-tab="3" class="" onclick="showTab(6,3)">C｜イメージ理解</button><button data-item="6" data-tab="4" class="" onclick="showTab(6,4)">D｜具体例</button><button data-item="6" data-tab="5" class="" onclick="showTab(6,5)">類義語・使い分け</button><button data-item="6" data-tab="6" class="" onclick="showTab(6,6)">30秒復習</button><button data-item="6" data-tab="7" class="" onclick="showTab(6,7)">一文記憶</button></div>
@@ -110,6 +130,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-6" oninput="simCalc(6)"> <span id="sim-av-6">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-6" oninput="simCalc(6)"> <span id="sim-bv-6">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-6"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-7"><h3>国際1｜イスラエル安全内閣、ガザへの国際安定化部隊の「初步試行配備」を承認、部隊地位協定も締結と発表</h3>
 <div class="tabs"><button data-item="7" data-tab="0" class="on" onclick="showTab(7,0)">本文</button><button data-item="7" data-tab="1" class="" onclick="showTab(7,1)">A｜要点</button><button data-item="7" data-tab="2" class="" onclick="showTab(7,2)">B｜詳しい解説</button><button data-item="7" data-tab="3" class="" onclick="showTab(7,3)">C｜イメージ理解</button><button data-item="7" data-tab="4" class="" onclick="showTab(7,4)">D｜具体例</button><button data-item="7" data-tab="5" class="" onclick="showTab(7,5)">類義語・使い分け</button><button data-item="7" data-tab="6" class="" onclick="showTab(7,6)">30秒復習</button><button data-item="7" data-tab="7" class="" onclick="showTab(7,7)">一文記憶</button></div>
@@ -126,6 +147,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="20.0" step="any" value="10.0" id="sim-a-7" oninput="simCalc(7)"> <span id="sim-av-7">10.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-7" oninput="simCalc(7)"> <span id="sim-bv-7">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-7"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-8"><h3>国際2｜ゼレンスキー大統領「現在の前線で停火する用意がある」、領土の正式承認は否定</h3>
 <div class="tabs"><button data-item="8" data-tab="0" class="on" onclick="showTab(8,0)">本文</button><button data-item="8" data-tab="1" class="" onclick="showTab(8,1)">A｜要点</button><button data-item="8" data-tab="2" class="" onclick="showTab(8,2)">B｜詳しい解説</button><button data-item="8" data-tab="3" class="" onclick="showTab(8,3)">C｜イメージ理解</button><button data-item="8" data-tab="4" class="" onclick="showTab(8,4)">D｜具体例</button><button data-item="8" data-tab="5" class="" onclick="showTab(8,5)">類義語・使い分け</button><button data-item="8" data-tab="6" class="" onclick="showTab(8,6)">30秒復習</button><button data-item="8" data-tab="7" class="" onclick="showTab(8,7)">一文記憶</button></div>
@@ -142,6 +164,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-8" oninput="simCalc(8)"> <span id="sim-av-8">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-8" oninput="simCalc(8)"> <span id="sim-bv-8">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-8"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-9"><h3>国際3｜ウクライナのリビア・ベンガジでのロシア艦船攻撃をイタリアが批判、事前調整なしと外相が明言</h3>
 <div class="tabs"><button data-item="9" data-tab="0" class="on" onclick="showTab(9,0)">本文</button><button data-item="9" data-tab="1" class="" onclick="showTab(9,1)">A｜要点</button><button data-item="9" data-tab="2" class="" onclick="showTab(9,2)">B｜詳しい解説</button><button data-item="9" data-tab="3" class="" onclick="showTab(9,3)">C｜イメージ理解</button><button data-item="9" data-tab="4" class="" onclick="showTab(9,4)">D｜具体例</button><button data-item="9" data-tab="5" class="" onclick="showTab(9,5)">類義語・使い分け</button><button data-item="9" data-tab="6" class="" onclick="showTab(9,6)">30秒復習</button><button data-item="9" data-tab="7" class="" onclick="showTab(9,7)">一文記憶</button></div>
@@ -158,6 +181,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-9" oninput="simCalc(9)"> <span id="sim-av-9">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-9" oninput="simCalc(9)"> <span id="sim-bv-9">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-9"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-10"><h3>テクノロジー1｜OpenAIのGPT-6.2がChatGPTの通常画面（Chatタブ）に登場、Plusユーザーも利用可能に</h3>
 <div class="tabs"><button data-item="10" data-tab="0" class="on" onclick="showTab(10,0)">本文</button><button data-item="10" data-tab="1" class="" onclick="showTab(10,1)">A｜要点</button><button data-item="10" data-tab="2" class="" onclick="showTab(10,2)">B｜詳しい解説</button><button data-item="10" data-tab="3" class="" onclick="showTab(10,3)">C｜イメージ理解</button><button data-item="10" data-tab="4" class="" onclick="showTab(10,4)">D｜具体例</button><button data-item="10" data-tab="5" class="" onclick="showTab(10,5)">類義語・使い分け</button><button data-item="10" data-tab="6" class="" onclick="showTab(10,6)">30秒復習</button><button data-item="10" data-tab="7" class="" onclick="showTab(10,7)">一文記憶</button></div>
@@ -174,6 +198,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-10" oninput="simCalc(10)"> <span id="sim-av-10">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-10" oninput="simCalc(10)"> <span id="sim-bv-10">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-10"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-11"><h3>テクノロジー2｜Google、AI検索を直近の検索履歴に合わせる個人化を発表、Wallet連携も開始、日本での提供時期は未発表</h3>
 <div class="tabs"><button data-item="11" data-tab="0" class="on" onclick="showTab(11,0)">本文</button><button data-item="11" data-tab="1" class="" onclick="showTab(11,1)">A｜要点</button><button data-item="11" data-tab="2" class="" onclick="showTab(11,2)">B｜詳しい解説</button><button data-item="11" data-tab="3" class="" onclick="showTab(11,3)">C｜イメージ理解</button><button data-item="11" data-tab="4" class="" onclick="showTab(11,4)">D｜具体例</button><button data-item="11" data-tab="5" class="" onclick="showTab(11,5)">類義語・使い分け</button><button data-item="11" data-tab="6" class="" onclick="showTab(11,6)">30秒復習</button><button data-item="11" data-tab="7" class="" onclick="showTab(11,7)">一文記憶</button></div>
@@ -190,6 +215,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-11" oninput="simCalc(11)"> <span id="sim-av-11">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-11" oninput="simCalc(11)"> <span id="sim-bv-11">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-11"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-12"><h3>テクノロジー3｜Anthropic、プルリクエストのレビューから承認までを担う「Claude Ship」をベータ公開</h3>
 <div class="tabs"><button data-item="12" data-tab="0" class="on" onclick="showTab(12,0)">本文</button><button data-item="12" data-tab="1" class="" onclick="showTab(12,1)">A｜要点</button><button data-item="12" data-tab="2" class="" onclick="showTab(12,2)">B｜詳しい解説</button><button data-item="12" data-tab="3" class="" onclick="showTab(12,3)">C｜イメージ理解</button><button data-item="12" data-tab="4" class="" onclick="showTab(12,4)">D｜具体例</button><button data-item="12" data-tab="5" class="" onclick="showTab(12,5)">類義語・使い分け</button><button data-item="12" data-tab="6" class="" onclick="showTab(12,6)">30秒復習</button><button data-item="12" data-tab="7" class="" onclick="showTab(12,7)">一文記憶</button></div>
@@ -206,6 +232,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-12" oninput="simCalc(12)"> <span id="sim-av-12">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-12" oninput="simCalc(12)"> <span id="sim-bv-12">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-12"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item"><h3>一文記憶シート（全ニュース）</h3><ul>
 <li>経済1｜日銀・植田総裁、12月利上げに含み「次回会合含め適切に判断」、政策金利は現在1.25%：日銀・植田総裁、12月利上げに含み「次回会合含め適切に判断」、政策金利は現在1.25% ― 数字と段階を分けて読めば、見出しに振り回されません。</li>
@@ -228,6 +255,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-14" oninput="simCalc(14)"> <span id="sim-av-14">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-14" oninput="simCalc(14)"> <span id="sim-bv-14">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-14"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item"><h3>出典リンク一覧</h3><ul>
 <li>日銀・植田総裁講演関連：https://www.nikkei.com/article/DGXZQOUB292JP0Z21C26A1000000/</li>
@@ -259,6 +287,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-16-9"><p>①何の話？ ― underlyingの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-16-10"><p>underlying ― 波の下の流れを見るのが、基調です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-17"><h3>concession</h3>
 <div class="tabs"><button data-item="17" data-tab="0" class="on" onclick="showTab(17,0)">本文</button><button data-item="17" data-tab="1" class="" onclick="showTab(17,1)">基本情報</button><button data-item="17" data-tab="2" class="" onclick="showTab(17,2)">A｜要点</button><button data-item="17" data-tab="3" class="" onclick="showTab(17,3)">B｜詳しい解説</button><button data-item="17" data-tab="4" class="" onclick="showTab(17,4)">C｜イメージ理解</button><button data-item="17" data-tab="5" class="" onclick="showTab(17,5)">D｜具体例</button><button data-item="17" data-tab="6" class="" onclick="showTab(17,6)">類義語・近義語と使い分け</button><button data-item="17" data-tab="7" class="" onclick="showTab(17,7)">対義語</button><button data-item="17" data-tab="8" class="" onclick="showTab(17,8)">よくある間違い</button><button data-item="17" data-tab="9" class="" onclick="showTab(17,9)">30秒復習</button><button data-item="17" data-tab="10" class="" onclick="showTab(17,10)">一文記憶</button></div>
@@ -274,6 +303,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-17-9"><p>①何の話？ ― concessionの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-17-10"><p>concession ― 一歩引いて渡すから、交渉が動きます。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-18"><h3>deploy</h3>
 <div class="tabs"><button data-item="18" data-tab="0" class="on" onclick="showTab(18,0)">本文</button><button data-item="18" data-tab="1" class="" onclick="showTab(18,1)">基本情報</button><button data-item="18" data-tab="2" class="" onclick="showTab(18,2)">A｜要点</button><button data-item="18" data-tab="3" class="" onclick="showTab(18,3)">B｜詳しい解説</button><button data-item="18" data-tab="4" class="" onclick="showTab(18,4)">C｜イメージ理解</button><button data-item="18" data-tab="5" class="" onclick="showTab(18,5)">D｜具体例</button><button data-item="18" data-tab="6" class="" onclick="showTab(18,6)">類義語・近義語と使い分け</button><button data-item="18" data-tab="7" class="" onclick="showTab(18,7)">対義語</button><button data-item="18" data-tab="8" class="" onclick="showTab(18,8)">よくある間違い</button><button data-item="18" data-tab="9" class="" onclick="showTab(18,9)">30秒復習</button><button data-item="18" data-tab="10" class="" onclick="showTab(18,10)">一文記憶</button></div>
@@ -289,6 +319,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-18-9"><p>①何の話？ ― deployの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-18-10"><p>deploy ― 広げて置けば、初めて使える状態になります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-19"><h3>benchmark</h3>
 <div class="tabs"><button data-item="19" data-tab="0" class="on" onclick="showTab(19,0)">本文</button><button data-item="19" data-tab="1" class="" onclick="showTab(19,1)">基本情報</button><button data-item="19" data-tab="2" class="" onclick="showTab(19,2)">A｜要点</button><button data-item="19" data-tab="3" class="" onclick="showTab(19,3)">B｜詳しい解説</button><button data-item="19" data-tab="4" class="" onclick="showTab(19,4)">C｜イメージ理解</button><button data-item="19" data-tab="5" class="" onclick="showTab(19,5)">D｜具体例</button><button data-item="19" data-tab="6" class="" onclick="showTab(19,6)">類義語・近義語と使い分け</button><button data-item="19" data-tab="7" class="" onclick="showTab(19,7)">対義語</button><button data-item="19" data-tab="8" class="" onclick="showTab(19,8)">よくある間違い</button><button data-item="19" data-tab="9" class="" onclick="showTab(19,9)">30秒復習</button><button data-item="19" data-tab="10" class="" onclick="showTab(19,10)">一文記憶</button></div>
@@ -304,6 +335,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-19-9"><p>①何の話？ ― benchmarkの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-19-10"><p>benchmark ― 柱の印があるから、伸びが測れます。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-20"><h3>surplus</h3>
 <div class="tabs"><button data-item="20" data-tab="0" class="on" onclick="showTab(20,0)">本文</button><button data-item="20" data-tab="1" class="" onclick="showTab(20,1)">基本情報</button><button data-item="20" data-tab="2" class="" onclick="showTab(20,2)">A｜要点</button><button data-item="20" data-tab="3" class="" onclick="showTab(20,3)">B｜詳しい解説</button><button data-item="20" data-tab="4" class="" onclick="showTab(20,4)">C｜イメージ理解</button><button data-item="20" data-tab="5" class="" onclick="showTab(20,5)">D｜具体例</button><button data-item="20" data-tab="6" class="" onclick="showTab(20,6)">類義語・近義語と使い分け</button><button data-item="20" data-tab="7" class="" onclick="showTab(20,7)">対義語</button><button data-item="20" data-tab="8" class="" onclick="showTab(20,8)">よくある間違い</button><button data-item="20" data-tab="9" class="" onclick="showTab(20,9)">30秒復習</button><button data-item="20" data-tab="10" class="" onclick="showTab(20,10)">一文記憶</button></div>
@@ -319,6 +351,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-20-9"><p>①何の話？ ― surplusの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-20-10"><p>surplus ― 余った分をどう使うかまでが、黒字の話です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-21"><h3>含み（ふくみ）</h3>
 <div class="tabs"><button data-item="21" data-tab="0" class="on" onclick="showTab(21,0)">本文</button><button data-item="21" data-tab="1" class="" onclick="showTab(21,1)">基本情報</button><button data-item="21" data-tab="2" class="" onclick="showTab(21,2)">A｜要点</button><button data-item="21" data-tab="3" class="" onclick="showTab(21,3)">B｜詳しい解説</button><button data-item="21" data-tab="4" class="" onclick="showTab(21,4)">C｜イメージ理解</button><button data-item="21" data-tab="5" class="" onclick="showTab(21,5)">D｜具体例</button><button data-item="21" data-tab="6" class="" onclick="showTab(21,6)">類義語・近義語と使い分け</button><button data-item="21" data-tab="7" class="" onclick="showTab(21,7)">対義語</button><button data-item="21" data-tab="8" class="" onclick="showTab(21,8)">よくある間違い</button><button data-item="21" data-tab="9" class="" onclick="showTab(21,9)">30秒復習</button><button data-item="21" data-tab="10" class="" onclick="showTab(21,10)">一文記憶</button></div>
@@ -334,6 +367,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-21-9"><p>①何の話？ ― 含み（ふくみ）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-21-10"><p>含み ― 出さずに持つから、相手が備えられます。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-22"><h3>積み上げ（つみあげ）</h3>
 <div class="tabs"><button data-item="22" data-tab="0" class="on" onclick="showTab(22,0)">本文</button><button data-item="22" data-tab="1" class="" onclick="showTab(22,1)">基本情報</button><button data-item="22" data-tab="2" class="" onclick="showTab(22,2)">A｜要点</button><button data-item="22" data-tab="3" class="" onclick="showTab(22,3)">B｜詳しい解説</button><button data-item="22" data-tab="4" class="" onclick="showTab(22,4)">C｜イメージ理解</button><button data-item="22" data-tab="5" class="" onclick="showTab(22,5)">D｜具体例</button><button data-item="22" data-tab="6" class="" onclick="showTab(22,6)">類義語・近義語と使い分け</button><button data-item="22" data-tab="7" class="" onclick="showTab(22,7)">対義語</button><button data-item="22" data-tab="8" class="" onclick="showTab(22,8)">よくある間違い</button><button data-item="22" data-tab="9" class="" onclick="showTab(22,9)">30秒復習</button><button data-item="22" data-tab="10" class="" onclick="showTab(22,10)">一文記憶</button></div>
@@ -349,6 +383,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-22-9"><p>①何の話？ ― 積み上げ（つみあげ）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-22-10"><p>積み上げ ― 一段ずつ積めば、総額の根拠が見えます。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-23"><h3>履行（りこう）</h3>
 <div class="tabs"><button data-item="23" data-tab="0" class="on" onclick="showTab(23,0)">本文</button><button data-item="23" data-tab="1" class="" onclick="showTab(23,1)">基本情報</button><button data-item="23" data-tab="2" class="" onclick="showTab(23,2)">A｜要点</button><button data-item="23" data-tab="3" class="" onclick="showTab(23,3)">B｜詳しい解説</button><button data-item="23" data-tab="4" class="" onclick="showTab(23,4)">C｜イメージ理解</button><button data-item="23" data-tab="5" class="" onclick="showTab(23,5)">D｜具体例</button><button data-item="23" data-tab="6" class="" onclick="showTab(23,6)">類義語・近義語と使い分け</button><button data-item="23" data-tab="7" class="" onclick="showTab(23,7)">対義語</button><button data-item="23" data-tab="8" class="" onclick="showTab(23,8)">よくある間違い</button><button data-item="23" data-tab="9" class="" onclick="showTab(23,9)">30秒復習</button><button data-item="23" data-tab="10" class="" onclick="showTab(23,10)">一文記憶</button></div>
@@ -364,6 +399,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-23-9"><p>①何の話？ ― 履行（りこう）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-23-10"><p>履行 ― 署名ではなく、歩いた分が履行です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-24"><h3>折衷（せっちゅう）</h3>
 <div class="tabs"><button data-item="24" data-tab="0" class="on" onclick="showTab(24,0)">本文</button><button data-item="24" data-tab="1" class="" onclick="showTab(24,1)">基本情報</button><button data-item="24" data-tab="2" class="" onclick="showTab(24,2)">A｜要点</button><button data-item="24" data-tab="3" class="" onclick="showTab(24,3)">B｜詳しい解説</button><button data-item="24" data-tab="4" class="" onclick="showTab(24,4)">C｜イメージ理解</button><button data-item="24" data-tab="5" class="" onclick="showTab(24,5)">D｜具体例</button><button data-item="24" data-tab="6" class="" onclick="showTab(24,6)">類義語・近義語と使い分け</button><button data-item="24" data-tab="7" class="" onclick="showTab(24,7)">対義語</button><button data-item="24" data-tab="8" class="" onclick="showTab(24,8)">よくある間違い</button><button data-item="24" data-tab="9" class="" onclick="showTab(24,9)">30秒復習</button><button data-item="24" data-tab="10" class="" onclick="showTab(24,10)">一文記憶</button></div>
@@ -379,6 +415,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-24-9"><p>①何の話？ ― 折衷（せっちゅう）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-24-10"><p>折衷 ― 二つを縫い合わせれば、第三の形になります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-25"><h3>見送り（みおくり）</h3>
 <div class="tabs"><button data-item="25" data-tab="0" class="on" onclick="showTab(25,0)">本文</button><button data-item="25" data-tab="1" class="" onclick="showTab(25,1)">基本情報</button><button data-item="25" data-tab="2" class="" onclick="showTab(25,2)">A｜要点</button><button data-item="25" data-tab="3" class="" onclick="showTab(25,3)">B｜詳しい解説</button><button data-item="25" data-tab="4" class="" onclick="showTab(25,4)">C｜イメージ理解</button><button data-item="25" data-tab="5" class="" onclick="showTab(25,5)">D｜具体例</button><button data-item="25" data-tab="6" class="" onclick="showTab(25,6)">類義語・近義語と使い分け</button><button data-item="25" data-tab="7" class="" onclick="showTab(25,7)">対義語</button><button data-item="25" data-tab="8" class="" onclick="showTab(25,8)">よくある間違い</button><button data-item="25" data-tab="9" class="" onclick="showTab(25,9)">30秒復習</button><button data-item="25" data-tab="10" class="" onclick="showTab(25,10)">一文記憶</button></div>
@@ -394,6 +431,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-25-9"><p>①何の話？ ― 見送り（みおくり）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-25-10"><p>見送り ― 今回は通して、次を待つのが見送りです。</p>
 <hr /></div>
+
 </div>
 <div class="item"><h3>一文記憶シート（10語）</h3><ul>
 <li>underlying：underlying ― 波の下の流れを見るのが、基調です。</li>
@@ -422,6 +460,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-27-9"><p>①何の話？ ― dampの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-27-10"><p>damp ― 乾ききらない湿り気が、damp です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-28"><h3>wrinkle</h3>
 <div class="tabs"><button data-item="28" data-tab="0" class="on" onclick="showTab(28,0)">本文</button><button data-item="28" data-tab="1" class="" onclick="showTab(28,1)">基本情報</button><button data-item="28" data-tab="2" class="" onclick="showTab(28,2)">A｜要点</button><button data-item="28" data-tab="3" class="" onclick="showTab(28,3)">B｜詳しい解説</button><button data-item="28" data-tab="4" class="" onclick="showTab(28,4)">C｜イメージ理解</button><button data-item="28" data-tab="5" class="" onclick="showTab(28,5)">D｜具体例</button><button data-item="28" data-tab="6" class="" onclick="showTab(28,6)">類義語・近義語と使い分け</button><button data-item="28" data-tab="7" class="" onclick="showTab(28,7)">対義語</button><button data-item="28" data-tab="8" class="" onclick="showTab(28,8)">よくある間違い</button><button data-item="28" data-tab="9" class="" onclick="showTab(28,9)">30秒復習</button><button data-item="28" data-tab="10" class="" onclick="showTab(28,10)">一文記憶</button></div>
@@ -437,6 +476,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-28-9"><p>①何の話？ ― wrinkleの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-28-10"><p>wrinkle ― 折れて付いた線が、しわです。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-29"><h3>spill</h3>
 <div class="tabs"><button data-item="29" data-tab="0" class="on" onclick="showTab(29,0)">本文</button><button data-item="29" data-tab="1" class="" onclick="showTab(29,1)">基本情報</button><button data-item="29" data-tab="2" class="" onclick="showTab(29,2)">A｜要点</button><button data-item="29" data-tab="3" class="" onclick="showTab(29,3)">B｜詳しい解説</button><button data-item="29" data-tab="4" class="" onclick="showTab(29,4)">C｜イメージ理解</button><button data-item="29" data-tab="5" class="" onclick="showTab(29,5)">D｜具体例</button><button data-item="29" data-tab="6" class="" onclick="showTab(29,6)">類義語・近義語と使い分け</button><button data-item="29" data-tab="7" class="" onclick="showTab(29,7)">対義語</button><button data-item="29" data-tab="8" class="" onclick="showTab(29,8)">よくある間違い</button><button data-item="29" data-tab="9" class="" onclick="showTab(29,9)">30秒復習</button><button data-item="29" data-tab="10" class="" onclick="showTab(29,10)">一文記憶</button></div>
@@ -452,6 +492,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-29-9"><p>①何の話？ ― spillの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-29-10"><p>spill ― 容器の外へ出たら、こぼれた証拠です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-30"><h3>drawer</h3>
 <div class="tabs"><button data-item="30" data-tab="0" class="on" onclick="showTab(30,0)">本文</button><button data-item="30" data-tab="1" class="" onclick="showTab(30,1)">基本情報</button><button data-item="30" data-tab="2" class="" onclick="showTab(30,2)">A｜要点</button><button data-item="30" data-tab="3" class="" onclick="showTab(30,3)">B｜詳しい解説</button><button data-item="30" data-tab="4" class="" onclick="showTab(30,4)">C｜イメージ理解</button><button data-item="30" data-tab="5" class="" onclick="showTab(30,5)">D｜具体例</button><button data-item="30" data-tab="6" class="" onclick="showTab(30,6)">類義語・近義語と使い分け</button><button data-item="30" data-tab="7" class="" onclick="showTab(30,7)">対義語</button><button data-item="30" data-tab="8" class="" onclick="showTab(30,8)">よくある間違い</button><button data-item="30" data-tab="9" class="" onclick="showTab(30,9)">30秒復習</button><button data-item="30" data-tab="10" class="" onclick="showTab(30,10)">一文記憶</button></div>
@@ -467,6 +508,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-30-9"><p>①何の話？ ― drawerの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-30-10"><p>drawer ― 引いて開ける箱が、引き出しです。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-31"><h3>latch</h3>
 <div class="tabs"><button data-item="31" data-tab="0" class="on" onclick="showTab(31,0)">本文</button><button data-item="31" data-tab="1" class="" onclick="showTab(31,1)">基本情報</button><button data-item="31" data-tab="2" class="" onclick="showTab(31,2)">A｜要点</button><button data-item="31" data-tab="3" class="" onclick="showTab(31,3)">B｜詳しい解説</button><button data-item="31" data-tab="4" class="" onclick="showTab(31,4)">C｜イメージ理解</button><button data-item="31" data-tab="5" class="" onclick="showTab(31,5)">D｜具体例</button><button data-item="31" data-tab="6" class="" onclick="showTab(31,6)">類義語・近義語と使い分け</button><button data-item="31" data-tab="7" class="" onclick="showTab(31,7)">対義語</button><button data-item="31" data-tab="8" class="" onclick="showTab(31,8)">よくある間違い</button><button data-item="31" data-tab="9" class="" onclick="showTab(31,9)">30秒復習</button><button data-item="31" data-tab="10" class="" onclick="showTab(31,10)">一文記憶</button></div>
@@ -482,6 +524,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-31-9"><p>①何の話？ ― latchの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-31-10"><p>latch ― カチッと引っかかれば、掛け金です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-32"><h3>手数（てすう）</h3>
 <div class="tabs"><button data-item="32" data-tab="0" class="on" onclick="showTab(32,0)">本文</button><button data-item="32" data-tab="1" class="" onclick="showTab(32,1)">基本情報</button><button data-item="32" data-tab="2" class="" onclick="showTab(32,2)">A｜要点</button><button data-item="32" data-tab="3" class="" onclick="showTab(32,3)">B｜詳しい解説</button><button data-item="32" data-tab="4" class="" onclick="showTab(32,4)">C｜イメージ理解</button><button data-item="32" data-tab="5" class="" onclick="showTab(32,5)">D｜具体例</button><button data-item="32" data-tab="6" class="" onclick="showTab(32,6)">類義語・近義語と使い分け</button><button data-item="32" data-tab="7" class="" onclick="showTab(32,7)">対義語</button><button data-item="32" data-tab="8" class="" onclick="showTab(32,8)">よくある間違い</button><button data-item="32" data-tab="9" class="" onclick="showTab(32,9)">30秒復習</button><button data-item="32" data-tab="10" class="" onclick="showTab(32,10)">一文記憶</button></div>
@@ -497,6 +540,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-32-9"><p>①何の話？ ― 手数（てすう）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-32-10"><p>手数 ― 相手の手の回数を気遣うのが、お手数です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-33"><h3>心づもり（こころづもり）</h3>
 <div class="tabs"><button data-item="33" data-tab="0" class="on" onclick="showTab(33,0)">本文</button><button data-item="33" data-tab="1" class="" onclick="showTab(33,1)">基本情報</button><button data-item="33" data-tab="2" class="" onclick="showTab(33,2)">A｜要点</button><button data-item="33" data-tab="3" class="" onclick="showTab(33,3)">B｜詳しい解説</button><button data-item="33" data-tab="4" class="" onclick="showTab(33,4)">C｜イメージ理解</button><button data-item="33" data-tab="5" class="" onclick="showTab(33,5)">D｜具体例</button><button data-item="33" data-tab="6" class="" onclick="showTab(33,6)">類義語・近義語と使い分け</button><button data-item="33" data-tab="7" class="" onclick="showTab(33,7)">対義語</button><button data-item="33" data-tab="8" class="" onclick="showTab(33,8)">よくある間違い</button><button data-item="33" data-tab="9" class="" onclick="showTab(33,9)">30秒復習</button><button data-item="33" data-tab="10" class="" onclick="showTab(33,10)">一文記憶</button></div>
@@ -512,6 +556,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-33-9"><p>①何の話？ ― 心づもり（こころづもり）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-33-10"><p>心づもり ― 口に出す前に、心で決めた予定です。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-34"><h3>見計らう（みはからう）</h3>
 <div class="tabs"><button data-item="34" data-tab="0" class="on" onclick="showTab(34,0)">本文</button><button data-item="34" data-tab="1" class="" onclick="showTab(34,1)">基本情報</button><button data-item="34" data-tab="2" class="" onclick="showTab(34,2)">A｜要点</button><button data-item="34" data-tab="3" class="" onclick="showTab(34,3)">B｜詳しい解説</button><button data-item="34" data-tab="4" class="" onclick="showTab(34,4)">C｜イメージ理解</button><button data-item="34" data-tab="5" class="" onclick="showTab(34,5)">D｜具体例</button><button data-item="34" data-tab="6" class="" onclick="showTab(34,6)">類義語・近義語と使い分け</button><button data-item="34" data-tab="7" class="" onclick="showTab(34,7)">対義語</button><button data-item="34" data-tab="8" class="" onclick="showTab(34,8)">よくある間違い</button><button data-item="34" data-tab="9" class="" onclick="showTab(34,9)">30秒復習</button><button data-item="34" data-tab="10" class="" onclick="showTab(34,10)">一文記憶</button></div>
@@ -527,6 +572,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-34-9"><p>①何の話？ ― 見計らう（みはからう）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-34-10"><p>見計らう ― 見て測って選ぶのが、見計らうです。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-35"><h3>取り分ける（とりわける）</h3>
 <div class="tabs"><button data-item="35" data-tab="0" class="on" onclick="showTab(35,0)">本文</button><button data-item="35" data-tab="1" class="" onclick="showTab(35,1)">基本情報</button><button data-item="35" data-tab="2" class="" onclick="showTab(35,2)">A｜要点</button><button data-item="35" data-tab="3" class="" onclick="showTab(35,3)">B｜詳しい解説</button><button data-item="35" data-tab="4" class="" onclick="showTab(35,4)">C｜イメージ理解</button><button data-item="35" data-tab="5" class="" onclick="showTab(35,5)">D｜具体例</button><button data-item="35" data-tab="6" class="" onclick="showTab(35,6)">類義語・近義語と使い分け</button><button data-item="35" data-tab="7" class="" onclick="showTab(35,7)">対義語</button><button data-item="35" data-tab="8" class="" onclick="showTab(35,8)">よくある間違い</button><button data-item="35" data-tab="9" class="" onclick="showTab(35,9)">30秒復習</button><button data-item="35" data-tab="10" class="" onclick="showTab(35,10)">一文記憶</button></div>
@@ -542,6 +588,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-35-9"><p>①何の話？ ― 取り分ける（とりわける）の意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-35-10"><p>取り分ける ― 先に確保する分が、取り分けです。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-36"><h3>ほどほど</h3>
 <div class="tabs"><button data-item="36" data-tab="0" class="on" onclick="showTab(36,0)">本文</button><button data-item="36" data-tab="1" class="" onclick="showTab(36,1)">基本情報</button><button data-item="36" data-tab="2" class="" onclick="showTab(36,2)">A｜要点</button><button data-item="36" data-tab="3" class="" onclick="showTab(36,3)">B｜詳しい解説</button><button data-item="36" data-tab="4" class="" onclick="showTab(36,4)">C｜イメージ理解</button><button data-item="36" data-tab="5" class="" onclick="showTab(36,5)">D｜具体例</button><button data-item="36" data-tab="6" class="" onclick="showTab(36,6)">類義語・近義語と使い分け</button><button data-item="36" data-tab="7" class="" onclick="showTab(36,7)">対義語</button><button data-item="36" data-tab="8" class="" onclick="showTab(36,8)">よくある間違い</button><button data-item="36" data-tab="9" class="" onclick="showTab(36,9)">30秒復習</button><button data-item="36" data-tab="10" class="" onclick="showTab(36,10)">一文記憶</button></div>
@@ -557,6 +604,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-36-9"><p>①何の話？ ― ほどほどの意味と使い方です。②一番重要なのは？ ― 核となるイメージです。③なぜ？ ― 類義語と場面で意味が変わるからです。④どういう流れ？ ― 核→場面→例文、です。⑤具体例は？ ― Dの例文です。⑥間違えやすいところは？ ― よくある間違いの項目です。</p></div>
 <div class="tabpane " id="pane-36-10"><p>ほどほど ― 真ん中のちょうどよさが、ほどほどです。</p>
 <hr /></div>
+
 </div>
 <div class="item"><h3>一文記憶シート（10語）</h3><ul>
 <li>damp：damp ― 乾ききらない湿り気が、damp です。</li>
@@ -579,6 +627,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <p>文法と語彙の核：Being subject to 〜 は「〜を条件として・〜次第で」という分詞構文で、主節の主語 the revised fee schedule がそのまま条件の対象です。take effect は「発効する」の決まった言い方で、法律・料金・規則に使います。subject to は「〜の対象で・〜次第で」という重要表現です。</p>
 <p>C｜イメージ理解：先輩が「上司の判子が押されたら来月から新料金」という社内メールを受け取る場面です。判子（承認）が条件、来月（発効）が結果です。</p>
 <p>使い分けの注意：take effect と come into effect はほぼ同義ですが、take effect の方が通知文で頻出です。effect（結果・効力）と affect（影響する動詞）を混同しないでください。</p></div>
+
 </div>
 <div class="item" id="item-39"><h3>英文2｜関係代名詞 what ＋ be entitled to ― 場面：契約更新と従業員の権利</h3>
 <div class="tabs"><button data-item="39" data-tab="0" class="on" onclick="showTab(39,0)">本文</button></div>
@@ -588,6 +637,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <p>文法と語彙の核：What 〜 is that ... の擬似分裂文で、「〜が…するのは …ということだ」と焦点を当てます。be entitled to は「〜する権利がある」、regardless of は「〜にかかわらず」です。</p>
 <p>C｜イメージ理解：先輩が就業規則の改定説明会で「勤続1年でも10年でも同じく2日増えます」と聞く場面です。条件なしの権利、が核です。</p>
 <p>使い分けの注意：regardless of の後ろは名詞（句）です。regardless of whether 〜 と節を続ける形もありますが、of を落とさないでください。</p></div>
+
 </div>
 <div class="item" id="item-40"><h3>英文3｜仮定法 If 〜 were to ― 場面：合併交渉の条件提示</h3>
 <div class="tabs"><button data-item="40" data-tab="0" class="on" onclick="showTab(40,0)">本文</button></div>
@@ -597,6 +647,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <p>文法と語彙の核：Were 〜 to do は If 〜 were to do の倒置形で、「万が一〜することになれば」という仮定法です。divest は「（事業を）売却する」、entity は「事業体・会社」、be required to は「〜しなければならない」です。</p>
 <p>C｜イメージ理解：先輩がニュースで「合併したら、一部の店は売らなければいけないらしい」と聞く場面です。「もし合併すれば」という仮の話と、「売る必要が出る」という結果がセットです。</p>
 <p>使い分けの注意：were to の仮定は「実現可能性が低い・仮の話」という響きがあります。単なる未来の予定には使いません。</p></div>
+
 </div>
 <h2 id="wakayama">和歌山ニュース</h2>
 <div class="item" id="item-42"><h3>和歌山1｜ENEOSが有田市の和歌山製造所でSAF製造事業の最終投資決定、年間約30万トン・40万キロリットルを目指すと発表</h3>
@@ -614,6 +665,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-42" oninput="simCalc(42)"> <span id="sim-av-42">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-42" oninput="simCalc(42)"> <span id="sim-bv-42">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-42"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-43"><h3>和歌山2｜白浜町、白良浜の海開きを来年4月に前倒しへ「本州一早い・長い夏」をPR</h3>
 <div class="tabs"><button data-item="43" data-tab="0" class="on" onclick="showTab(43,0)">本文</button><button data-item="43" data-tab="1" class="" onclick="showTab(43,1)">A｜要点</button><button data-item="43" data-tab="2" class="" onclick="showTab(43,2)">B｜詳しい解説</button><button data-item="43" data-tab="3" class="" onclick="showTab(43,3)">C｜イメージ理解</button><button data-item="43" data-tab="4" class="" onclick="showTab(43,4)">D｜具体例</button><button data-item="43" data-tab="5" class="" onclick="showTab(43,5)">類義語・使い分け</button><button data-item="43" data-tab="6" class="" onclick="showTab(43,6)">30秒復習</button><button data-item="43" data-tab="7" class="" onclick="showTab(43,7)">一文記憶</button></div>
@@ -630,6 +682,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-43" oninput="simCalc(43)"> <span id="sim-av-43">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-43" oninput="simCalc(43)"> <span id="sim-bv-43">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-43"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item" id="item-44"><h3>和歌山3｜和歌山市、和歌山東公園の指定管理者候補者に共同企業体を選定、期間は令和9年度から5年間と発表</h3>
 <div class="tabs"><button data-item="44" data-tab="0" class="on" onclick="showTab(44,0)">本文</button><button data-item="44" data-tab="1" class="" onclick="showTab(44,1)">A｜要点</button><button data-item="44" data-tab="2" class="" onclick="showTab(44,2)">B｜詳しい解説</button><button data-item="44" data-tab="3" class="" onclick="showTab(44,3)">C｜イメージ理解</button><button data-item="44" data-tab="4" class="" onclick="showTab(44,4)">D｜具体例</button><button data-item="44" data-tab="5" class="" onclick="showTab(44,5)">類義語・使い分け</button><button data-item="44" data-tab="6" class="" onclick="showTab(44,6)">30秒復習</button><button data-item="44" data-tab="7" class="" onclick="showTab(44,7)">一文記憶</button></div>
@@ -646,6 +699,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             基準の数値 <input type="range" min="0" max="200.0" step="any" value="100.0" id="sim-a-44" oninput="simCalc(44)"> <span id="sim-av-44">100.0</span><br>
             割合（%） <input type="range" min="0" max="50" step="0.1" value="10" id="sim-b-44" oninput="simCalc(44)"> <span id="sim-bv-44">10</span>%<br>
             結果（基準×割合）：<b id="sim-r-44"></b>　※元記事の実数そのものではなく、仕組みを体感するための仮定計算です。</div>
+
 </div>
 <div class="item"><h3>出典リンク一覧</h3><ul>
 <li>ENEOS・SAF最終投資決定：https://news.yahoo.co.jp/articles/7f1f705a2d5f49c9be8c31450e8b7b27b1c2c3ff</li>
@@ -664,6 +718,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-46-6"><p>①何の話？ ― 流行語1｜ワンチャンの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-46-7"><p>ワンチャン ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-47"><h3>流行語2｜エグい</h3>
 <div class="tabs"><button data-item="47" data-tab="0" class="on" onclick="showTab(47,0)">本文</button><button data-item="47" data-tab="1" class="" onclick="showTab(47,1)">A｜要点</button><button data-item="47" data-tab="2" class="" onclick="showTab(47,2)">B｜詳しい解説</button><button data-item="47" data-tab="3" class="" onclick="showTab(47,3)">C｜イメージ理解</button><button data-item="47" data-tab="4" class="" onclick="showTab(47,4)">D｜具体例</button><button data-item="47" data-tab="5" class="" onclick="showTab(47,5)">類義語・使い分け</button><button data-item="47" data-tab="6" class="" onclick="showTab(47,6)">30秒復習</button><button data-item="47" data-tab="7" class="" onclick="showTab(47,7)">一文記憶</button></div>
@@ -676,6 +731,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-47-6"><p>①何の話？ ― 流行語2｜エグいの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-47-7"><p>エグい ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-48"><h3>流行語3｜バイブス</h3>
 <div class="tabs"><button data-item="48" data-tab="0" class="on" onclick="showTab(48,0)">本文</button><button data-item="48" data-tab="1" class="" onclick="showTab(48,1)">A｜要点</button><button data-item="48" data-tab="2" class="" onclick="showTab(48,2)">B｜詳しい解説</button><button data-item="48" data-tab="3" class="" onclick="showTab(48,3)">C｜イメージ理解</button><button data-item="48" data-tab="4" class="" onclick="showTab(48,4)">D｜具体例</button><button data-item="48" data-tab="5" class="" onclick="showTab(48,5)">類義語・使い分け</button><button data-item="48" data-tab="6" class="" onclick="showTab(48,6)">30秒復習</button><button data-item="48" data-tab="7" class="" onclick="showTab(48,7)">一文記憶</button></div>
@@ -688,6 +744,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-48-6"><p>①何の話？ ― 流行語3｜バイブスの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-48-7"><p>バイブス ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-49"><h3>用語1｜ハルシネーション</h3>
 <div class="tabs"><button data-item="49" data-tab="0" class="on" onclick="showTab(49,0)">本文</button><button data-item="49" data-tab="1" class="" onclick="showTab(49,1)">A｜要点</button><button data-item="49" data-tab="2" class="" onclick="showTab(49,2)">B｜詳しい解説</button><button data-item="49" data-tab="3" class="" onclick="showTab(49,3)">C｜イメージ理解</button><button data-item="49" data-tab="4" class="" onclick="showTab(49,4)">D｜具体例</button><button data-item="49" data-tab="5" class="" onclick="showTab(49,5)">類義語・使い分け</button><button data-item="49" data-tab="6" class="" onclick="showTab(49,6)">30秒復習</button><button data-item="49" data-tab="7" class="" onclick="showTab(49,7)">一文記憶</button></div>
@@ -700,6 +757,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-49-6"><p>①何の話？ ― 用語1｜ハルシネーションの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-49-7"><p>ハルシネーション ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-50"><h3>用語2｜プロンプト</h3>
 <div class="tabs"><button data-item="50" data-tab="0" class="on" onclick="showTab(50,0)">本文</button><button data-item="50" data-tab="1" class="" onclick="showTab(50,1)">A｜要点</button><button data-item="50" data-tab="2" class="" onclick="showTab(50,2)">B｜詳しい解説</button><button data-item="50" data-tab="3" class="" onclick="showTab(50,3)">C｜イメージ理解</button><button data-item="50" data-tab="4" class="" onclick="showTab(50,4)">D｜具体例</button><button data-item="50" data-tab="5" class="" onclick="showTab(50,5)">類義語・使い分け</button><button data-item="50" data-tab="6" class="" onclick="showTab(50,6)">30秒復習</button><button data-item="50" data-tab="7" class="" onclick="showTab(50,7)">一文記憶</button></div>
@@ -712,6 +770,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-50-6"><p>①何の話？ ― 用語2｜プロンプトの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-50-7"><p>プロンプト ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <div class="item" id="item-51"><h3>用語3｜デジタルツイン</h3>
 <div class="tabs"><button data-item="51" data-tab="0" class="on" onclick="showTab(51,0)">本文</button><button data-item="51" data-tab="1" class="" onclick="showTab(51,1)">A｜要点</button><button data-item="51" data-tab="2" class="" onclick="showTab(51,2)">B｜詳しい解説</button><button data-item="51" data-tab="3" class="" onclick="showTab(51,3)">C｜イメージ理解</button><button data-item="51" data-tab="4" class="" onclick="showTab(51,4)">D｜具体例</button><button data-item="51" data-tab="5" class="" onclick="showTab(51,5)">類義語・使い分け</button><button data-item="51" data-tab="6" class="" onclick="showTab(51,6)">30秒復習</button><button data-item="51" data-tab="7" class="" onclick="showTab(51,7)">一文記憶</button></div>
@@ -724,6 +783,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-51-6"><p>①何の話？ ― 用語3｜デジタルツインの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-51-7"><p>デジタルツイン ― 文脈と場面で意味が決まります。</p>
 <hr /></div>
+
 </div>
 <h2 id="accounting">会計仕訳</h2>
 <div class="item" id="item-52"><h3>仕訳1｜掛けで商品を仕入れた（税込1,100,000円、消費税10%・税抜経理）</h3>
@@ -741,6 +801,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             借方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="dr-52" oninput="accCalc(52)"> <span id="drv-52">10000</span>円<br>
             貸方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="cr-52" oninput="accCalc(52)"> <span id="crv-52">10000</span>円<br>
             判定：<b id="accr-52"></b></div>
+<div class="calc"><b>計算型シミュレーター｜税込金額から税抜価格と消費税を計算する</b><br>
+                計算式：税抜価格 ＝ 税込金額 ÷（1＋税率）、消費税 ＝ 税込金額 − 税抜価格（本文Bの計算と同じ式です）<br>
+                税込金額 <input type="number" id="tax-a-52" value="1100000" step="100" style="width:130px" oninput="taxCalc(52)">円<br>
+                税率 <select id="tax-r-52" onchange="taxCalc(52)"><option value="10" selected>10％</option><option value="8">8％（軽減税率）</option></select><br>
+                税抜価格：<b id="tax-ex-52"></b>円／消費税：<b id="tax-tx-52"></b>円<br>
+                ※金額は学習用の仮定です。初期値は本文の金額で、結果は本文の計算と一致します。税率8％は本文Dの注意書き（軽減対象なら計算が変わる）に対応します。</div><div class="check" id="chk-52-acc1"><b>手順チェックリスト｜税抜経理で仕入を処理する手順</b>　進捗：<span id="chkp-52-acc1">0</span>/6 <button onclick="chkReset('52-acc1')">リセット</button><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 税込金額を確認する（1,100,000円）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 税抜価格を計算する（1,100,000÷1.10＝1,000,000円）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 消費税を求める（1,100,000−1,000,000＝100,000円）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 借方に「仕入 1,000,000円」と「仮払消費税 100,000円」を入れる</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 貸方に「買掛金 1,100,000円」を入れる</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('52-acc1')"> 借方と貸方の合計が一致するか確認する</label><div id="chkd-52-acc1" style="display:none;background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:8px;margin-top:6px">全ステップ完了です。借方1,100,000円＝貸方1,100,000円で一致しています。</div></div>
 </div>
 <div class="item" id="item-53"><h3>仕訳2｜消耗品を購入し月末未払い（税込22,000円、消費税10%・税込経理）</h3>
 <div class="tabs"><button data-item="53" data-tab="0" class="on" onclick="showTab(53,0)">本文</button><button data-item="53" data-tab="1" class="" onclick="showTab(53,1)">A｜要点</button><button data-item="53" data-tab="2" class="" onclick="showTab(53,2)">B｜詳しい解説</button><button data-item="53" data-tab="3" class="" onclick="showTab(53,3)">C｜イメージ理解</button><button data-item="53" data-tab="4" class="" onclick="showTab(53,4)">D｜具体例</button><button data-item="53" data-tab="5" class="" onclick="showTab(53,5)">類義語・使い分け</button><button data-item="53" data-tab="6" class="" onclick="showTab(53,6)">30秒復習</button><button data-item="53" data-tab="7" class="" onclick="showTab(53,7)">一文記憶</button></div>
@@ -757,6 +823,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             借方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="dr-53" oninput="accCalc(53)"> <span id="drv-53">10000</span>円<br>
             貸方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="cr-53" oninput="accCalc(53)"> <span id="crv-53">10000</span>円<br>
             判定：<b id="accr-53"></b></div>
+<div class="calc"><b>計算型シミュレーター｜税込金額から税抜価格と消費税を計算する</b><br>
+                計算式：税抜価格 ＝ 税込金額 ÷（1＋税率）、消費税 ＝ 税込金額 − 税抜価格（本文Dの「仮に税抜経理なら」の計算と同じ式です）<br>
+                税込金額 <input type="number" id="tax-a-53" value="22000" step="100" style="width:130px" oninput="taxCalc(53)">円<br>
+                税率 <select id="tax-r-53" onchange="taxCalc(53)"><option value="10" selected>10％</option><option value="8">8％（軽減税率）</option></select><br>
+                税抜価格：<b id="tax-ex-53"></b>円／消費税：<b id="tax-tx-53"></b>円<br>
+                ※金額は学習用の仮定です。初期値は本文の金額で、結果は本文の計算と一致します。税率8％は本文Dの注意書き（軽減対象なら計算が変わる）に対応します。</div>
 </div>
 <div class="item" id="item-54"><h3>仕訳3｜売り上げた商品が返品された（税込55,000円、掛け売上・税抜経理）</h3>
 <div class="tabs"><button data-item="54" data-tab="0" class="on" onclick="showTab(54,0)">本文</button><button data-item="54" data-tab="1" class="" onclick="showTab(54,1)">A｜要点</button><button data-item="54" data-tab="2" class="" onclick="showTab(54,2)">B｜詳しい解説</button><button data-item="54" data-tab="3" class="" onclick="showTab(54,3)">C｜イメージ理解</button><button data-item="54" data-tab="4" class="" onclick="showTab(54,4)">D｜具体例</button><button data-item="54" data-tab="5" class="" onclick="showTab(54,5)">類義語・使い分け</button><button data-item="54" data-tab="6" class="" onclick="showTab(54,6)">30秒復習</button><button data-item="54" data-tab="7" class="" onclick="showTab(54,7)">一文記憶</button></div>
@@ -773,6 +845,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             借方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="dr-54" oninput="accCalc(54)"> <span id="drv-54">10000</span>円<br>
             貸方合計 <input type="range" min="0" max="200000" step="500" value="10000" id="cr-54" oninput="accCalc(54)"> <span id="crv-54">10000</span>円<br>
             判定：<b id="accr-54"></b></div>
+<div class="calc"><b>計算型シミュレーター｜税込金額から税抜価格と消費税を計算する</b><br>
+                計算式：税抜価格 ＝ 税込金額 ÷（1＋税率）、消費税 ＝ 税込金額 − 税抜価格（本文Bの計算と同じ式です）<br>
+                税込金額 <input type="number" id="tax-a-54" value="55000" step="100" style="width:130px" oninput="taxCalc(54)">円<br>
+                税率 <select id="tax-r-54" onchange="taxCalc(54)"><option value="10" selected>10％</option><option value="8">8％（軽減税率）</option></select><br>
+                税抜価格：<b id="tax-ex-54"></b>円／消費税：<b id="tax-tx-54"></b>円<br>
+                ※金額は学習用の仮定です。初期値は本文の金額で、結果は本文の計算と一致します。税率8％は本文Dの注意書き（軽減対象なら計算が変わる）に対応します。</div><div class="check" id="chk-54-acc3"><b>手順チェックリスト｜返品（売上の取消し）を処理する手順</b>　進捗：<span id="chkp-54-acc3">0</span>/5 <button onclick="chkReset('54-acc3')">リセット</button><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('54-acc3')"> 税抜売上を計算する（55,000÷1.10＝50,000円）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('54-acc3')"> 消費税を求める（55,000−50,000＝5,000円）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('54-acc3')"> 借方に「売上 50,000円」と「仮受消費税 5,000円」を入れる</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('54-acc3')"> 貸方に「売掛金 55,000円」を入れる</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('54-acc3')"> 借方と貸方の合計が一致するか確認する</label><div id="chkd-54-acc3" style="display:none;background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:8px;margin-top:6px">全ステップ完了です。借方55,000円＝貸方55,000円で一致しています。</div></div>
 </div>
 <h2 id="excel">Excel</h2>
 <div class="item" id="item-55"><h3>Excel1｜VLOOKUP関数（表から値を引く）</h3>
@@ -790,6 +868,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             入力（カンマ区切り） <input type="text" id="ex-55" value="A,B,A,C,B" size="30"> <button onclick="exCalc(55)">実行</button><br>
             重複を除いた結果（UNIQUEの考え方）：<b id="exr-55"></b><br>
             単価×数量（LETの考え方）：単価 <input type="number" id="exp-55" value="1200" style="width:90px"> × 数量 <input type="number" id="exq-55" value="3" style="width:60px"> <button onclick="exLet(55)">計算</button> ＝ <b id="exlr-55"></b></div>
+
 </div>
 <div class="item" id="item-56"><h3>Excel2｜IFERROR関数（エラーを別の表示に変える）</h3>
 <div class="tabs"><button data-item="56" data-tab="0" class="on" onclick="showTab(56,0)">本文</button><button data-item="56" data-tab="1" class="" onclick="showTab(56,1)">A｜要点</button><button data-item="56" data-tab="2" class="" onclick="showTab(56,2)">B｜詳しい解説</button><button data-item="56" data-tab="3" class="" onclick="showTab(56,3)">C｜イメージ理解</button><button data-item="56" data-tab="4" class="" onclick="showTab(56,4)">D｜具体例</button><button data-item="56" data-tab="5" class="" onclick="showTab(56,5)">類義語・使い分け</button><button data-item="56" data-tab="6" class="" onclick="showTab(56,6)">30秒復習</button><button data-item="56" data-tab="7" class="" onclick="showTab(56,7)">一文記憶</button></div>
@@ -806,6 +885,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             入力（カンマ区切り） <input type="text" id="ex-56" value="A,B,A,C,B" size="30"> <button onclick="exCalc(56)">実行</button><br>
             重複を除いた結果（UNIQUEの考え方）：<b id="exr-56"></b><br>
             単価×数量（LETの考え方）：単価 <input type="number" id="exp-56" value="1200" style="width:90px"> × 数量 <input type="number" id="exq-56" value="3" style="width:60px"> <button onclick="exLet(56)">計算</button> ＝ <b id="exlr-56"></b></div>
+
 </div>
 <div class="item" id="item-57"><h3>Excel3｜ゴールシーク（結果から逆算する）</h3>
 <div class="tabs"><button data-item="57" data-tab="0" class="on" onclick="showTab(57,0)">本文</button><button data-item="57" data-tab="1" class="" onclick="showTab(57,1)">A｜要点</button><button data-item="57" data-tab="2" class="" onclick="showTab(57,2)">B｜詳しい解説</button><button data-item="57" data-tab="3" class="" onclick="showTab(57,3)">C｜イメージ理解</button><button data-item="57" data-tab="4" class="" onclick="showTab(57,4)">D｜具体例</button><button data-item="57" data-tab="5" class="" onclick="showTab(57,5)">類義語・使い分け</button><button data-item="57" data-tab="6" class="" onclick="showTab(57,6)">30秒復習</button><button data-item="57" data-tab="7" class="" onclick="showTab(57,7)">一文記憶</button></div>
@@ -822,6 +902,13 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
             入力（カンマ区切り） <input type="text" id="ex-57" value="A,B,A,C,B" size="30"> <button onclick="exCalc(57)">実行</button><br>
             重複を除いた結果（UNIQUEの考え方）：<b id="exr-57"></b><br>
             単価×数量（LETの考え方）：単価 <input type="number" id="exp-57" value="1200" style="width:90px"> × 数量 <input type="number" id="exq-57" value="3" style="width:60px"> <button onclick="exLet(57)">計算</button> ＝ <b id="exlr-57"></b></div>
+<div class="calc"><b>計算型シミュレーター｜利益と損益分岐点（ゴールシークの考え方）</b><br>
+        計算式：利益 ＝ 単価 × 販売数 − 固定費／損益分岐点の販売数 ＝ 固定費 ÷ 単価（本文Dの式です）<br>
+        単価 <input type="number" id="gs-p-57" value="1000" step="100" style="width:100px" oninput="gsCalc(57)">円<br>
+        固定費 <input type="number" id="gs-f-57" value="50000" step="1000" style="width:110px" oninput="gsCalc(57)">円<br>
+        販売数 <input type="number" id="gs-q-57" value="50" step="1" style="width:80px" oninput="gsCalc(57)">個<br>
+        利益：<b id="gs-r-57"></b>円／損益分岐点の販売数：<b id="gs-b-57"></b>個<br>
+        ※数値は本文Dと同じ仮定です。初期条件（単価1,000円・固定費50,000円・販売数50個）では利益0円＝損益分岐点になります。ゴールシークはこの逆算を自動で行う機能です。</div><div class="check" id="chk-57-gs"><b>手順チェックリスト｜ゴールシークの操作手順</b>　進捗：<span id="chkp-57-gs">0</span>/6 <button onclick="chkReset('57-gs')">リセット</button><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 実行前にファイルのコピーを取る（元データが書き換わるため）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 数式が入ったセルを用意する（ゴールシークの前提）</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 「データ」タブを開く</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 「What-If分析」を選ぶ</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 「ゴールシーク」を選ぶ</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('57-gs')"> 目標値と、変化させるセルを指定して実行する</label><div id="chkd-57-gs" style="display:none;background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:8px;margin-top:6px">手順は以上です。実行すると元データが書き換わるので、コピーを取ったか最後にもう一度確認してください。</div></div>
 </div>
 <h2 id="trivia">豆知識</h2>
 <div class="sim"><button onclick="omikuji()">今日のイチオシを引く</button> <span id="omikuji-result"></span></div>
@@ -836,6 +923,7 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-58-6"><p>①何の話？ ― 豆知識1｜なぜ冬は唇が荒れやすいのかの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-58-7"><p>なぜ冬は唇が荒れやすいのか ― 仕組みが分かれば、対策も選べます。</p>
 <hr /></div>
+<div class="check" id="chk-58-lip"><b>手順チェックリスト｜唇の乾燥対策（本文Bの活かし方）</b>　進捗：<span id="chkp-58-lip">0</span>/3 <button onclick="chkReset('58-lip')">リセット</button><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('58-lip')"> リップクリームで油膜を作る</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('58-lip')"> 舐める癖を減らす</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('58-lip')"> 室内を加湿する（加湿器の設定は湿度計とセットで確認する）</label><div id="chkd-58-lip" style="display:none;background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:8px;margin-top:6px">対策がそろいました。出血やただれが続く場合は、皮膚科の受診が安全です。</div></div>
 </div>
 <div class="item" id="item-59"><h3>豆知識2｜なぜお風呂で鏡が曇るのか</h3>
 <div class="tabs"><button data-item="59" data-tab="0" class="on" onclick="showTab(59,0)">本文</button><button data-item="59" data-tab="1" class="" onclick="showTab(59,1)">A｜要点</button><button data-item="59" data-tab="2" class="" onclick="showTab(59,2)">B｜詳しい解説</button><button data-item="59" data-tab="3" class="" onclick="showTab(59,3)">C｜イメージ理解</button><button data-item="59" data-tab="4" class="" onclick="showTab(59,4)">D｜具体例</button><button data-item="59" data-tab="5" class="" onclick="showTab(59,5)">類義語・使い分け</button><button data-item="59" data-tab="6" class="" onclick="showTab(59,6)">30秒復習</button><button data-item="59" data-tab="7" class="" onclick="showTab(59,7)">一文記憶</button></div>
@@ -848,6 +936,15 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-59-6"><p>①何の話？ ― 豆知識2｜なぜお風呂で鏡が曇るのかの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-59-7"><p>なぜお風呂で鏡が曇るのか ― 仕組みが分かれば、対策も選べます。</p>
 <hr /></div>
+<div class="calc"><b>計算型シミュレーター｜鏡は曇る？ 露点を計算する</b><br>
+        計算式（露点の近似式・マグヌス式）：α ＝ ln（湿度÷100）＋ 17.27×気温÷（237.7＋気温）、露点 ＝ 237.7×α÷（17.27−α）<br>
+        判定のルール：鏡の表面温度が露点より低いと曇る／露点以上だと曇らない（本文Dのルールです）<br>
+        浴室の気温 <input type="range" min="10" max="40" step="1" value="30" id="dew-t-59" oninput="dewCalc(59)"> <span id="dew-tv-59">30</span>℃<br>
+        浴室の湿度 <input type="range" min="30" max="100" step="5" value="90" id="dew-r-59" oninput="dewCalc(59)"> <span id="dew-rv-59">90</span>％<br>
+        鏡の表面温度 <input type="range" min="0" max="40" step="1" value="15" id="dew-m-59" oninput="dewCalc(59)"> <span id="dew-mv-59">15</span>℃<br>
+        露点：<b id="dew-d-59"></b>℃　判定：<b id="dew-j-59"></b>
+        <div class="mirror foggy" id="dew-mir-59"><span id="dew-face-59">👤</span></div>
+        ※気温・湿度・鏡の温度は仮定の数値です。温度の数値は浴室環境で異なります（本文D）。鏡を温めると曇らないのは、この判定を使っています。</div>
 </div>
 <div class="item" id="item-60"><h3>豆知識3｜なぜしゃっくりは出るのか、そして止め方は</h3>
 <div class="tabs"><button data-item="60" data-tab="0" class="on" onclick="showTab(60,0)">本文</button><button data-item="60" data-tab="1" class="" onclick="showTab(60,1)">A｜要点</button><button data-item="60" data-tab="2" class="" onclick="showTab(60,2)">B｜詳しい解説</button><button data-item="60" data-tab="3" class="" onclick="showTab(60,3)">C｜イメージ理解</button><button data-item="60" data-tab="4" class="" onclick="showTab(60,4)">D｜具体例</button><button data-item="60" data-tab="5" class="" onclick="showTab(60,5)">類義語・使い分け</button><button data-item="60" data-tab="6" class="" onclick="showTab(60,6)">30秒復習</button><button data-item="60" data-tab="7" class="" onclick="showTab(60,7)">一文記憶</button></div>
@@ -860,6 +957,12 @@ body{font-family:sans-serif;max-width:900px;margin:0 auto;padding:16px;line-heig
 <div class="tabpane " id="pane-60-6"><p>①何の話？ ― 豆知識3｜なぜしゃっくりは出るのか、そして止め方はの話です。②一番重要なのは？ ― 要点で示した変化です。③なぜ？ ― Bで示した原因があるからです。④どういう流れ？ ― 背景→変化→反応→結果、です。⑤具体例は？ ― Dの場面です。⑥間違えやすいところは？ ― 発表・主張・観測と確定事実を混同しないことです。</p></div>
 <div class="tabpane " id="pane-60-7"><p>なぜしゃっくりは出るのか、そして止め方は ― 仕組みが分かれば、対策も選べます。</p>
 <hr /></div>
+<div class="calc"><b>計算型シミュレーター｜しゃっくりは合計何回出る？</b><br>
+        計算式：合計回数 ＝ 1分あたりの回数 × 続いた時間（分）（本文Dの仮定の計算です）<br>
+        1分あたりの回数 <input type="range" min="1" max="30" step="1" value="10" id="hic-a-60" oninput="hicCalc(60)"> <span id="hic-av-60">10</span>回<br>
+        続いた時間 <input type="range" min="1" max="60" step="1" value="30" id="hic-b-60" oninput="hicCalc(60)"> <span id="hic-bv-60">30</span>分<br>
+        合計：<b id="hic-r-60"></b>回<br>
+        ※初期条件（1分10回×30分）は本文の例で、結果は本文の300回と一致します。回数と持続時間が、受診を考える目安になります。</div><div class="check" id="chk-60-hic"><b>手順チェックリスト｜しゃっくりを止める手順（本文B・Cから）</b>　進捗：<span id="chkp-60-hic">0</span>/3 <button onclick="chkReset('60-hic')">リセット</button><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('60-hic')"> 落ち着いて呼吸を整える</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('60-hic')"> 息を止める</label><label style="display:block;margin:3px 0"><input type="checkbox" onchange="chkUpdate('60-hic')"> 冷たい水を飲む</label><div id="chkd-60-hic" style="display:none;background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:8px;margin-top:6px">すべて試しました。効果には個人差があり、確実な止め方は確立していません。48時間以上続く場合や頻繁に繰り返す場合は、医療機関への相談が推奨されます。</div></div>
 </div>
 <script>
 const answered={}, scores={};
@@ -875,4 +978,19 @@ function toeicGrade(i,corrects,expls){let s=0;corrects.forEach((c,qi)=>{const se
 function omikuji(){const items=document.querySelectorAll('#trivia ~ .item, .item');const triviaItems=[...document.querySelectorAll('.item')].slice(-3);triviaItems.forEach(x=>x.classList.remove('hl'));const pick=triviaItems[Math.floor(Math.random()*triviaItems.length)];pick.classList.add('hl');pick.scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('omikuji-result').textContent='イチオシ：'+pick.querySelector('h3').textContent;}
 document.querySelectorAll('[id^="sim-a-"]').forEach(el=>{const i=el.id.replace('sim-a-','');simCalc(i);});
 document.querySelectorAll('[id^="dr-"]').forEach(el=>{const i=el.id.replace('dr-','');accCalc(i);});
+function fmtN(n){return n.toLocaleString();}
+function intCalc(i){const a=parseFloat(document.getElementById('int-a-'+i).value),b=parseFloat(document.getElementById('int-b-'+i).value);document.getElementById('int-av-'+i).textContent=a;document.getElementById('int-bv-'+i).textContent=b;const y=a*10000*b/100;document.getElementById('int-r-'+i).textContent=fmtN(Math.round(y));document.getElementById('int-m-'+i).textContent=fmtN(Math.round(y/12));}
+function pctCalc(i){const a=parseFloat(document.getElementById('pct-a-'+i).value),b=parseFloat(document.getElementById('pct-b-'+i).value);document.getElementById('pct-r-'+i).textContent=(b/a*100).toFixed(2);}
+function taxCalc(i){const a=parseFloat(document.getElementById('tax-a-'+i).value),r=parseFloat(document.getElementById('tax-r-'+i).value);const ex=Math.round(a/(1+r/100));document.getElementById('tax-ex-'+i).textContent=fmtN(ex);document.getElementById('tax-tx-'+i).textContent=fmtN(a-ex);}
+function gsCalc(i){const p=parseFloat(document.getElementById('gs-p-'+i).value),f=parseFloat(document.getElementById('gs-f-'+i).value),q=parseFloat(document.getElementById('gs-q-'+i).value);document.getElementById('gs-r-'+i).textContent=fmtN(p*q-f);document.getElementById('gs-b-'+i).textContent=fmtN(f/p);}
+function dewCalc(i){const T=parseFloat(document.getElementById('dew-t-'+i).value),R=parseFloat(document.getElementById('dew-r-'+i).value),M=parseFloat(document.getElementById('dew-m-'+i).value);document.getElementById('dew-tv-'+i).textContent=T;document.getElementById('dew-rv-'+i).textContent=R;document.getElementById('dew-mv-'+i).textContent=M;const al=Math.log(R/100)+17.27*T/(237.7+T);const dew=237.7*al/(17.27-al);document.getElementById('dew-d-'+i).textContent=dew.toFixed(1);const fog=M<dew;document.getElementById('dew-j-'+i).textContent=fog?'曇ります（鏡の表面温度が露点より低いので結露します）':'曇りません（鏡の表面温度が露点以上です）';const mir=document.getElementById('dew-mir-'+i);mir.classList.toggle('foggy',fog);document.getElementById('dew-face-'+i).style.filter=fog?'blur(4px)':'none';}
+function hicCalc(i){const a=parseFloat(document.getElementById('hic-a-'+i).value),b=parseFloat(document.getElementById('hic-b-'+i).value);document.getElementById('hic-av-'+i).textContent=a;document.getElementById('hic-bv-'+i).textContent=b;document.getElementById('hic-r-'+i).textContent=a*b;}
+function chkUpdate(id){const box=document.getElementById('chk-'+id);const bs=box.querySelectorAll('input[type="checkbox"]');let n=0;bs.forEach(b=>{if(b.checked)n++});document.getElementById('chkp-'+id).textContent=n;document.getElementById('chkd-'+id).style.display=(n===bs.length&&n>0)?'block':'none';}
+function chkReset(id){const box=document.getElementById('chk-'+id);box.querySelectorAll('input[type="checkbox"]').forEach(b=>{b.checked=false});chkUpdate(id);}
+document.querySelectorAll('[id^="int-a-"]').forEach(el=>{intCalc(el.id.replace('int-a-',''));});
+document.querySelectorAll('[id^="pct-a-"]').forEach(el=>{pctCalc(el.id.replace('pct-a-',''));});
+document.querySelectorAll('[id^="tax-a-"]').forEach(el=>{taxCalc(el.id.replace('tax-a-',''));});
+document.querySelectorAll('[id^="gs-p-"]').forEach(el=>{gsCalc(el.id.replace('gs-p-',''));});
+document.querySelectorAll('[id^="dew-t-"]').forEach(el=>{dewCalc(el.id.replace('dew-t-',''));});
+document.querySelectorAll('[id^="hic-a-"]').forEach(el=>{hicCalc(el.id.replace('hic-a-',''));});
 </script></body></html>
